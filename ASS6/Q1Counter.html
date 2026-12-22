@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf4ff;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+        .container {
+            width: 100%;
+            max-width: 750px;
+        }
+        .counter-box {
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border: 1px solid #dce5f0;
+        }
+        h1 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 35px;
+            color: #111;
+        }
+        #count {
+            background-color: #eeeeef;
+            padding: 25px;
+            border-radius: 18px;
+
+            font-size: 85px;
+            font-weight: bold;
+            text-align: center;
+
+            margin-bottom: 35px;
+            color: black;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        button {
+            padding: 18px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            flex: 1;
+            transition: 0.3s;
+        }
+        #decrement {
+            background-color: #d92318;
+        }
+        #increment {
+            background-color: #218838;
+        }
+        #reset {
+            background-color: #666;
+        }
+        button:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+        .cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 65px;
+        }
+        .card {
+            background-color: white;
+            flex: 1;
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid #dce5f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .card h2 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+        .card p {
+            font-size: 17px;
+            color: #222;
+        }
+        .positive {
+            color: green;
+        }
+        .negative {
+            color: red;
+        }
+        .zero {
+            color: black;
+        }
+        @media (max-width: 600px) {
+
+            .counter-box {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .cards {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="counter-box">
+            <h1>🧮 Counter Application</h1>
+
+            <h2 id="count">0</h2>
+
+            <div class="buttons">
+
+                <button id="decrement">
+                    − &nbsp; Decrement
+                </button>
+
+                <button id="increment">
+                    + &nbsp; Increment
+                </button>
+
+                <button id="reset">
+                    ⟳ &nbsp; Reset
+                </button>
+
+            </div>
+
+        </div>
+        <div class="cards">
+
+            <div class="card">
+                <h2 class="positive">5</h2>
+                <p>(Positive Value)</p>
+            </div>
+
+            <div class="card">
+                <h2 class="negative">-3</h2>
+                <p>(Negative Value)</p>
+            </div>
+
+            <div class="card">
+                <h2 class="zero">0</h2>
+                <p>(Zero Value)</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let count = 0;
+
+        const display = document.getElementById("count");
+
+        function updateCounter() {
+
+            display.innerText = count;
+
+            if (count > 0) {
+
+                display.style.color = "green";
+
+            }
+            else if (count < 0) {
+
+                display.style.color = "red";
+
+            }
+            else {
+
+                display.style.color = "black";
+
+            }
+
+        }
+
+        document.getElementById("increment").addEventListener("click", () => {
+
+            count++;
+
+            updateCounter();
+
+        });
+
+        document.getElementById("decrement").addEventListener("click", () => {
+
+            count--;
+
+            updateCounter();
+
+        });
+
+        document.getElementById("reset").addEventListener("click", () => {
+
+            count = 0;
+
+            updateCounter();
+
+        });
+
+    </script>
+
+</body>
+</html>
